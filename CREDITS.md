@@ -8,7 +8,7 @@ configuration utility, and the installer.
 
 ## EchoTalk — the emulator
 
-<https://github.com/jayson-smith/echotalk> (see the add-on's own read me)
+<https://github.com/jaybird110127/echotalk> (see the add-on's own read me)
 
 Copyright © Jayson Smith. BSD-3-Clause for the library and tools; the NVDA
 add-on that wraps it is GPL-2.0, as NVDA add-ons must be.

@@ -12,7 +12,7 @@
 ; (expects build_all.bat to have staged output\ first)
 
 #define AppName        "Echo GPPC SAPI5"
-#define AppVersion     "1.0.0"
+#define AppVersion     "1.0.1"
 #define AppPublisher   "Echo GPPC SAPI5 project"
 #define ConfigExe      "EchoGPPCConfig.exe"
 #define Stage          "..\output"
@@ -94,6 +94,7 @@ Source: "{#Stage}\textalker_v13.obj.bin";    DestDir: "{app}"; Flags: ignorevers
 Source: "{#Stage}\echotalk32.dll";           DestDir: "{app}"; Flags: ignoreversion restartreplace uninsrestartdelete
 Source: "{#Stage}\THIRD_PARTY_LICENSES.txt"; DestDir: "{app}"; Flags: ignoreversion
 Source: "{#Stage}\readme.html";              DestDir: "{app}"; Flags: ignoreversion
+Source: "{#Stage}\CHANGELOG.md";             DestDir: "{app}"; Flags: ignoreversion
 
 ; --- 32-bit engine, installed on every machine -----------------------------
 ; The 32bit flag is spelled out rather than left to default. In 64-bit install
@@ -126,6 +127,11 @@ Name: "{group}\Echo GPPC Configuration"; Filename: "{app}\{#ConfigExe}"; \
     Comment: "Adjust the voice, rate, pitch and other settings of the Echo GPPC speech engine"
 Name: "{group}\Echo GPPC read me"; Filename: "{app}\readme.html"; \
     Comment: "About the emulated Echo II and what each setting does"
+; Opened with Notepad by name: a .md file has no program of its own on most
+; machines, and "how do you want to open this file?" is not an answer.
+Name: "{group}\Echo GPPC changes (changelog)"; Filename: "{win}\notepad.exe"; \
+    Parameters: """{app}\CHANGELOG.md"""; \
+    Comment: "What changed in each version of Echo GPPC SAPI5, and how to test it"
 Name: "{group}\Uninstall Echo GPPC SAPI5"; Filename: "{uninstallexe}"
 Name: "{autodesktop}\Echo GPPC Configuration"; Filename: "{app}\{#ConfigExe}"; \
     Tasks: desktopicon; \

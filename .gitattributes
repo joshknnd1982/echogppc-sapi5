@@ -1,3 +1,12 @@
+# Everything is text unless a line further down says otherwise: normalise in
+# the repository, let git hand out the platform's own endings on checkout.
+#
+# This line must stay FIRST. For one attribute, a later line in this file wins
+# over an earlier one. While it stood below the binary lines it gave them the
+# "text" attribute back: "git check-attr text bin/textalker.ram.bin" answered
+# "auto", not "unset", so git was guessing about the Textalker files after all.
+*           text=auto
+
 # Binary files, marked explicitly.
 #
 # This matters more than usual here: the Textalker ROM images are small and
@@ -12,9 +21,7 @@
 *.wav  binary
 *.obj  binary
 
-# Everything else is text; normalise in the repository, let git hand out the
-# platform's own endings on checkout.
-*           text=auto
+# Source and documents are always text, whatever git would guess.
 *.c         text
 *.cpp       text
 *.h         text
@@ -23,6 +30,10 @@
 *.md        text
 *.txt       text
 *.html      text
+
+# The changelog keeps LF on every machine: the tool that makes the release
+# notes from it (release_notes.py --check) refuses a file with CRLF.
+CHANGELOG.md  text eol=lf
 
 # Files that must keep CRLF, because the tools that read them are Windows-only
 # and some of them are unhappy with bare LF.

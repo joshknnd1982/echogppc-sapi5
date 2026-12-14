@@ -202,7 +202,27 @@ Ini parse_ini(const std::wstring& text)
         if (eq == std::wstring::npos) {
             continue;
         }
-        ini[current][trim(line.substr(0, eq))] = trim(line.substr(eq + 1));
+        // A value ends at the first ';'. save_settings() puts a note after
+        // every voice value on the same line ("Monotone=1          ; 0 or 1"),
+        // and until 1.0.1 that note stayed part of the value. Numbers survived
+        // it, because wcstol and wcstod stop at the first character they
+        // cannot use, but to_bool compares the whole string: Monotone,
+        // Compressed and Raw were written by the configuration utility and
+        // read back as "off" every time. Cutting here, rather than changing
+        // what is written, also makes the files 1.0.0 already wrote work.
+        //
+        // No value needs a ';' of its own: every voice value is a number or a
+        // 0/1 switch and LogLevel is one word. The only free text is Voice=,
+        // a ROM file stem, which the engine never reads (it is where the
+        // utility remembers the voice shown last); a ROM pair with ';' in its
+        // file name still gets its own [Voice.<stem>] section, since section
+        // lines are not cut.
+        std::wstring value = line.substr(eq + 1);
+        const auto note = value.find(L';');
+        if (note != std::wstring::npos) {
+            value.erase(note);
+        }
+        ini[current][trim(line.substr(0, eq))] = trim(value);
         if (pos > text.size()) {
             break;
         }

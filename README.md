@@ -7,6 +7,10 @@ Textalker ROMs, both emulated from MAME components by `echotalk`.
 Every SAPI5 application on the machine gets the Echo as an ordinary voice:
 screen readers, Narrator, browsers, Balabolka, anything that speaks.
 
+What changed in each version, and how to test it, is in
+[CHANGELOG.md](CHANGELOG.md). The installers are on the
+[Releases page](https://github.com/joshknnd1982/echogppc-sapi5/releases).
+
 > ### A note on the Textalker ROMs
 >
 > The four `bin/textalker*.bin` files are **Textalker, proprietary software
@@ -164,6 +168,11 @@ Settings are per-voice, under `[Voice.<rom stem>]`:
 `[General]` holds `Voice` (the default ROM stem) and `LogLevel`
 (`off`/`error`/`warn`/`info`/`debug`/`trace`, default `info`).
 
+A `;` ends a value: what follows it on the line is a note. The configuration
+utility writes such a note after every voice value
+(`Monotone=1          ; 0 or 1`), and you can write your own. A line that
+starts with `;` or `#` is a comment.
+
 ### Sample rate is a floor, not a fixed value
 
 The chip really produces `8000 × ChipClock`. Asking for less would downsample
@@ -245,6 +254,7 @@ C:\Program Files\Echo GPPC SAPI5    EchoGPPCSAPI.dll         64-bit engine      
     textalker*.bin           ROM pairs, shared by both architectures
     THIRD_PARTY_LICENSES.txt
     readme.html
+    CHANGELOG.md             what changed in each version
     x86        EchoGPPCSAPI.dll     32-bit engine        (registered, 32-bit view)
         EchoGPPCTest.exe
 ```
@@ -335,7 +345,26 @@ python tools\check_settings.py x64      rem every setting, through SAPI
 
 `check_settings.py` renders the same sentence once per setting and reports
 duration, level and sample rate — a setting that moves none of them is not
-reaching the audio.
+reaching the audio. It speaks through whichever engine is **installed**, and
+it and `check_config_ui.py` overwrite your real `settings.ini` and leave it at
+the defaults: copy that file first if you care about it.
+
+Two checks need no installation and leave your settings as they were:
+
+```bat
+build_x64\bin\Release\EchoGPPCSettingsTest.exe   rem the settings file code alone
+python tools\check_saved_settings.py x64         rem saved settings, through SAPI, on the build tree
+```
+
+`EchoGPPCSettingsTest.exe` saves and loads settings files in the TEMP folder
+and compares every value. `check_saved_settings.py` writes Monotone,
+Compressed and Raw off and on through the same code the configuration utility
+saves with, speaks through the engine that was just built, and fails when on
+and off give the same audio. It reaches the build tree's engine without
+administrator rights by giving a copy of the test harness a manifest that
+names the DLL beside it (registration-free COM); some version of Echo GPPC
+must be installed, because SAPI finds the voice list through that
+registration. It borrows the real `settings.ini` and puts it back unchanged.
 
 ## Logs
 

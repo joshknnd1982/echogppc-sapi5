@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.15)
-project(EchoGPPCSAPI VERSION 1.0.0 LANGUAGES CXX)
+project(EchoGPPCSAPI VERSION 1.0.1 LANGUAGES CXX)
 
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -88,8 +88,21 @@ target_link_libraries(EchoGPPCConfig PRIVATE
 target_compile_definitions(EchoGPPCConfig PRIVATE
     _CRT_SECURE_NO_WARNINGS UNICODE _UNICODE WIN32_LEAN_AND_MEAN NOMINMAX)
 
+# A check of the settings file code alone: it saves and loads settings files in
+# TEMP and compares. It needs no SAPI, no emulator and no registration, so it
+# runs straight out of the build tree, and it is not installed.
+add_executable(EchoGPPCSettingsTest
+    src/settings_selftest.cpp
+    src/echo_settings.cpp
+    src/echo_log.cpp
+)
+target_include_directories(EchoGPPCSettingsTest PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/src)
+target_link_libraries(EchoGPPCSettingsTest PRIVATE ole32 shell32 advapi32)
+target_compile_definitions(EchoGPPCSettingsTest PRIVATE
+    _CRT_SECURE_NO_WARNINGS UNICODE _UNICODE WIN32_LEAN_AND_MEAN NOMINMAX)
+
 if(MSVC)
-    foreach(target EchoGPPCSAPI EchoGPPCTest EchoGPPCConfig)
+    foreach(target EchoGPPCSAPI EchoGPPCTest EchoGPPCConfig EchoGPPCSettingsTest)
         target_compile_options(${target} PRIVATE /W4 /MP /permissive-)
         # Static CRT so the installed engine has no redistributable dependency:
         # it gets loaded into arbitrary host processes and cannot rely on the

@@ -63,6 +63,7 @@ copy /Y "bin\textalker_v13.ram.bin"                    "%OUTPUT_DIR%\" >nul
 copy /Y "bin\textalker_v13.obj.bin"                    "%OUTPUT_DIR%\" >nul
 copy /Y "bin\THIRD_PARTY_LICENSES.txt"                 "%OUTPUT_DIR%\" >nul
 copy /Y "bin\readme.html"                              "%OUTPUT_DIR%\" >nul
+copy /Y "CHANGELOG.md"                                 "%OUTPUT_DIR%\" >nul
 
 copy /Y "%BUILD_DIR_X86%\bin\Release\EchoGPPCSAPI.dll"   "%OUTPUT_DIR%\x86\" >nul
 copy /Y "%BUILD_DIR_X86%\bin\Release\EchoGPPCTest.exe"   "%OUTPUT_DIR%\x86\" >nul
