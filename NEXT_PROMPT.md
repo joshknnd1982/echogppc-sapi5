@@ -1,23 +1,24 @@
 # Where we are, and the next prompt
 
-Updated 2026-12-14, 16:20. Project: Echo GPPC for SAPI 5 (Windows). Session: the
-fixes of audit findings W1, W2 and W7, version 1.0.1. The session is finished.
+Updated 2026-12-14, 16:25. Project: Echo GPPC for SAPI 5 (Windows). Session: the
+fixes of audit findings W1, W2 and W7, version 1.0.1, and its release. The session is
+finished.
 
 ## Where we are
 
-Version 1.0.1, a test build, is fixed, built, tested, published and installed on the
-owner's PC:
+Version 1.0.1 is the full release, the one GitHub marks "Latest":
 
-- Repository: <https://github.com/joshknnd1982/echogppc-sapi5>, branch `main`, commit
-  61fb30a ("Fix saved Monotone, Compressed and Raw being ignored; version 1.0.1"),
-  then the commit that holds this file.
-- Test build (a pre-release, tag `v1.0.1` on 61fb30a):
-  <https://github.com/joshknnd1982/echogppc-sapi5/releases/tag/v1.0.1>
-  with `EchoGPPC_SAPI5_Setup.exe`, `checksums_test_1.0.1.txt` and `CHANGELOG-1.0.1.md`.
+- Release: <https://github.com/joshknnd1982/echogppc-sapi5/releases/tag/v1.0.1>
+  with `EchoGPPC_SAPI5_Setup.exe`, `checksums_1.0.1.txt` and `CHANGELOG-1.0.1.md`.
   SHA-256 of the installer:
   CD3F28046D01C67FF6B5ADA24B25178B0FDC86F5EA96204BB3343292AAEBF35D.
-- Version 1.0.0 is still the release GitHub marks "Latest".
-- The owner ran the 1.0.1 installer on his PC on 2026-12-14 at 16:11. It is installed.
+- Repository: <https://github.com/joshknnd1982/echogppc-sapi5>, branch `main`. Commits
+  of this session: 61fb30a (the fixes; the tag `v1.0.1` is on it), 9ce7668 (this file),
+  823b1c4 (the changelog says "release"), then the commit that holds this file.
+- It was published first as a test build (a pre-release) on 2026-12-14. The owner ran
+  the installer on his PC at 16:11, listened, and answered "Sounds right, release".
+  The same installer file then became the full release.
+- Version 1.0.1 is installed on the owner's PC.
 
 The working copy is `C:\Users\joshk\OneDrive\dev\sapivoice\upstream-echogppc-sapi5`.
 The owner has no other copy of this repository under `C:\Users\joshk\OneDrive\dev`.
@@ -40,6 +41,8 @@ The audit is in `C:\Users\joshk\OneDrive\dev\sapivoice\echogppc-android\AUDIT.md
 5. New: `CHANGELOG.md`, linked from the top of the README, put beside the program by
    the installer, with a Start menu entry. Version 1.0.1 in `CMakeLists.txt` and
    `installer/echogppc.iss`.
+6. Built the installer, started it for the owner, checked the install, published it
+   as a pre-release, and at the owner's word made it the full release.
 
 ## What was run, and what was not
 
@@ -68,13 +71,15 @@ Inno Setup 6), all passed:
   the Start menu has the changelog entry, no file waits for a restart, the installed
   engines obey the three saved switches, and `tools\check_settings.py x64` and `x86`
   say "Every setting changed the rendered audio."
-- The release: `release_notes.py --check 1.0.1` and `--verify-release` pass; the
-  installer downloaded from GitHub has the same SHA-256 as the one that was installed.
+- The release, as pre-release and again as full release: `release_notes.py --check
+  1.0.1` and `--verify-release` pass; the installer downloaded from GitHub has the
+  same SHA-256 as the one that was installed; GitHub's "latest release" is `v1.0.1`.
+- The owner listened to the installed 1.0.1: "Sounds right". What he listened with
+  (the settings program's "Speak test", a screen reader) is not recorded.
 
 Not run:
 
-- Nobody has listened to 1.0.1. Every check compares recordings by program.
-- Not tried with NVDA, JAWS or Narrator speaking through the engine.
+- The agent did not try it with NVDA, JAWS or Narrator speaking through the engine.
 - Not installed on a second PC, on Windows 10 or on a 32-bit Windows. Uninstalling
   was not tried. An install while a program holds the engine (the restart case) was
   not tried.
@@ -85,9 +90,14 @@ Not run:
 ## Decisions made automatically
 
 - The version is 1.0.1: a build that only fixes faults.
-- It is published as a pre-release marked "test build" (rule 0.37), because the agent
-  built the installer and nobody has listened to it. A full release waits for the
-  owner's word.
+- It was published as a pre-release marked "test build" first (rule 0.37), and became
+  the full release only at the owner's word. The installer was not rebuilt for that:
+  the released file is the one that was tested and listened to. So the `CHANGELOG.md`
+  inside the installer still says "test build"; the file in the repository, the
+  release notes and the release's `CHANGELOG-1.0.1.md` say "release" and say why.
+- The tag `v1.0.1` stays on 61fb30a. The changelog's wording changed in a later commit.
+- The release's checksum file was renamed from `checksums_test_1.0.1.txt` to
+  `checksums_1.0.1.txt`; its content is the same.
 - W1 is fixed where the file is read, not where it is written, so files saved by
   1.0.0 work unchanged. The one value that could hold a `;` of its own is `Voice=` in
   `[General]` when a ROM pair has `;` in its file name; only the settings program reads
@@ -113,17 +123,14 @@ Not run:
   both voices.
 - `tools\check_saved_settings.py` tests the build tree without administrator rights,
   but some version of Echo GPPC must be installed.
+- The release notes are made by
+  `C:\Users\joshk\OneDrive\dev\games\collegefootball\game\tools\release_notes.py`
+  with `--game <this folder>`.
 
 ## Owner-needed items
 
-1. Listen to 1.0.1. Open "Echo GPPC Configuration" from the Start menu, tick
-   "Monotone", press "Speak test" (the voice should be flat), close the program, open
-   it again (the box should still be ticked), then clear the box. Do the same with
-   "Compressed speech". Recommended answer: do this before anything else, it takes
-   two minutes.
-2. Should 1.0.1 become the full release that GitHub marks "Latest"? Recommended
-   answer: yes, once it sounds right. The agent then runs
-   `gh release edit v1.0.1 -R joshknnd1982/echogppc-sapi5 --prerelease=false --latest --title "Echo GPPC SAPI5 1.0.1"`.
+None now. In the next session, finding W5 needs the owner once: whether NVDA speaks
+the settings program's status line ("Saved. The change applies to the next ...").
 
 ## What comes next
 
@@ -146,13 +153,12 @@ SAPI 5 (Windows), folder C:\Users\joshk\OneDrive\dev\sapivoice\upstream-echogppc
 its origin is joshknnd1982/echogppc-sapi5, branch main. Read NEXT_PROMPT.md and
 CHANGELOG.md in that folder, and sections W3 to W9 of
 C:\Users\joshk\OneDrive\dev\sapivoice\echogppc-android\AUDIT.md. Do not change the
-echogppc-android folder. First read the comments on the repository's issues and ask me
-whether I have listened to version 1.0.1 and whether it should become the full release.
-Then fix findings W4, W6, W8 and W9, and W3 and W5 as far as you can without me:
-confirm each in the code before you change it, prove each fix by running something,
-add a CHANGELOG item with "How to test" for each under "## Unreleased (since 1.0.1)",
-run build_all.bat (from PowerShell: cmd /c ".\build_all.bat"),
-build_x64\bin\Release\EchoGPPCSettingsTest.exe and
+echogppc-android folder. Version 1.0.1 is released. First read the comments on the
+repository's issues. Then fix findings W4, W6, W8 and W9, and W3 and W5 as far as you
+can without me: confirm each in the code before you change it, prove each fix by
+running something, add a CHANGELOG item with "How to test" for each under
+"## Unreleased (since 1.0.1)", run build_all.bat (from PowerShell:
+cmd /c ".\build_all.bat"), build_x64\bin\Release\EchoGPPCSettingsTest.exe and
 python tools\check_saved_settings.py x64 and x86, commit and push to main without a
 force push, and rewrite NEXT_PROMPT.md. Build no installer and make no release unless
 I ask. Say at the end what was run and what was not.
