@@ -7,9 +7,25 @@ Textalker ROMs, both emulated from MAME components by `echotalk`.
 Every SAPI5 application on the machine gets the Echo as an ordinary voice:
 screen readers, Narrator, browsers, Balabolka, anything that speaks.
 
-What changed in each version, and how to test it, is in
-[CHANGELOG.md](CHANGELOG.md). The installers are on the
-[Releases page](https://github.com/joshknnd1982/echogppc-sapi5/releases).
+## Download
+
+- [Download the installer for Windows](https://github.com/joshknnd1982/echogppc-sapi5/releases/latest/download/EchoGPPC_SAPI5_Setup.exe):
+  the newest version, with the 32-bit and the 64-bit engine, both Textalker voices
+  and the configuration utility. Windows asks for administrator rights.
+- [Page of the newest release](https://github.com/joshknnd1982/echogppc-sapi5/releases/latest), with the installer's checksum and what
+  is new. Every version: [all releases](https://github.com/joshknnd1982/echogppc-sapi5/releases).
+- What changed in each version, and how to test it: [CHANGELOG.md](CHANGELOG.md).
+- For Android phones and tablets:
+  [Echo GPPC for Android](https://github.com/joshknnd1982/echogppc-android/releases/latest),
+  the same Echo as a voice for the whole phone, with TTS Tester, an app to try any
+  Android voice.
+
+More speech engines by the same maker:
+
+- [Keynote Gold](https://github.com/joshknnd1982/keynote-gold-c89/releases/latest):
+  the Keynote GOLD Multimedia synthesizer, 6 languages, for Windows, NVDA and Android.
+- [Infovox 230 Reborn](https://github.com/joshknnd1982/infovox-230-reborn/releases/latest):
+  the Infovox 230 synthesizer, 12 languages, for Windows, NVDA and Android.
 
 > ### A note on the Textalker ROMs
 >
