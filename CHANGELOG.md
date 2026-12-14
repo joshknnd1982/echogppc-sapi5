@@ -10,9 +10,9 @@ This file lists everything new in each build of Echo GPPC for SAPI 5, newest fir
 - **Your settings** are in the file `%APPDATA%\EchoGPPC\settings.ini`. Uninstalling leaves that file where it is.
 - Where an item says "Tell us", that is a question the maker wants answered.
 
-## 1.0.1 (2026-12-14, test build)
+## 1.0.1 (2026-12-14, release)
 
-A build that fixes one fault a user can hear and two faults in the project's files. It was tested on the maker's PC by programs, not yet by ear: the checks below under "How to test" that name a command were run for the 32-bit and the 64-bit build and passed. Nobody has listened to this build yet.
+A release that fixes one fault a user can hear and two faults in the project's files. It was first published as a test build. The checks below under "How to test" that name a command were run on the maker's PC for the 32-bit and the 64-bit build and passed. Then the maker installed it, listened to it and found that it sounds right, and it became the release the same day. The installer is the same file as the test build's, so the changelog inside it still says "test build".
 
 ### Monotone, Compressed speech and Raw now stay on after you save them
 In version 1.0.0 the configuration utility saved these three settings, but the engine never obeyed them, and the utility showed the boxes empty again the next time it was opened. The cause: the utility writes a short note after each value in the settings file, for example `Monotone=1          ; 0 or 1`, and the code that reads the file took the note for part of the value. Numbers such as pitch and speed were not harmed, only these three on-or-off settings. Now a value ends where its note begins. A settings file that version 1.0.0 already saved works as it is; nothing has to be saved again.
